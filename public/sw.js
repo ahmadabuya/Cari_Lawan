@@ -1,5 +1,5 @@
-const cacheName = 'ligatemu-shell-v6';
-const assets = ['/', '/multiteam.js', '/chicken-head-background.jpg', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
+const cacheName = 'ligatemu-shell-v7';
+const assets = ['/', '/multiteam.js', '/tournament.js', '/chicken-head-background.jpg', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets)));
 });

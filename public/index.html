@@ -63,8 +63,9 @@ header{background:linear-gradient(135deg,rgba(9,9,9,.84),rgba(48,34,14,.68));bac
 @media(max-width:680px){body::before{background-size:110vw auto;opacity:.12}}
 
 .participantGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:16px;margin:18px 0}.multiTeam{border-top:1px solid #69522a;margin-top:14px;padding-top:15px}.participantForm{margin:20px 0}.badge.FULL{background:#574018;color:#ffe1a0}
+.bracket{display:flex;gap:16px;overflow-x:auto;padding:10px 0 24px}.bracketRound{flex:0 0 220px;min-width:0}.bracketGame{padding:14px;background:#262017;border:1px solid #73572f;border-radius:12px;margin:14px 0;overflow-wrap:anywhere}.bracketGame p{margin:8px 0}.scheduleWrap{overflow:auto;margin:18px 0}#tournamentDialog{width:min(1100px,calc(100% - 24px))}#tournamentDialog td,#tournamentDialog th{padding:12px;border-bottom:1px solid #73572f;text-align:left;white-space:nowrap}
 </style>
-<script src="/multiteam.js"></script></head>
+<script src="/tournament.js"></script><script src="/multiteam.js"></script></head>
 <body>
 <header id="atas"><nav><div class="brand">Liga<span>Temu</span></div><div class="actions"><button class="secondary" id="install">Pasang Aplikasi</button><button class="accent" id="new">+ Buat Kartu</button></div></nav>
 <div class="hero"><div class="pitch" aria-hidden="true"></div><h1>Cari lawan.<br><span>Siap main.</span></h1><p>Temukan tim untuk sparing futsal, mini soccer, atau sepak bola di sekitar kamu.</p></div></header>
@@ -224,6 +225,7 @@ function renderCards() {
       card.append(el('small', 'Kartu Anda'));
       actions.append(button('Edit Kartu', () => openForm(c), 'secondary'));
     }
+    if(c.capacity>2 && (c.status==='FULL'||c.hasTournament))actions.append(button('Bagan & Jadwal',()=>openTournament(c),'secondary'));
     card.append(actions,open);
     return card;
   }));
