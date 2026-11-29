@@ -62,12 +62,13 @@ header{background:linear-gradient(135deg,rgba(9,9,9,.84),rgba(48,34,14,.68));bac
 .site-footer{background:linear-gradient(135deg,rgba(30,24,15,.9),rgba(9,9,9,.93))}
 @media(max-width:680px){body::before{background-size:110vw auto;opacity:.12}}
 
+.participantGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:16px;margin:18px 0}.multiTeam{border-top:1px solid #69522a;margin-top:14px;padding-top:15px}.participantForm{margin:20px 0}.badge.FULL{background:#574018;color:#ffe1a0}
 </style>
-</head>
+<script src="/multiteam.js"></script></head>
 <body>
 <header id="atas"><nav><div class="brand">Liga<span>Temu</span></div><div class="actions"><button class="secondary" id="install">Pasang Aplikasi</button><button class="accent" id="new">+ Buat Kartu</button></div></nav>
 <div class="hero"><div class="pitch" aria-hidden="true"></div><h1>Cari lawan.<br><span>Siap main.</span></h1><p>Temukan tim untuk sparing futsal, mini soccer, atau sepak bola di sekitar kamu.</p></div></header>
-<main id="jadwal"><div class="toolbar"><h2>Jadwal Sparing</h2><input id="search" type="search" placeholder="Cari tim atau lokasi" aria-label="Cari tim atau lokasi"><select id="filter" aria-label="Filter status"><option value="">Semua status</option><option value="OPEN">Cari Lawan</option><option value="WAITING">Menunggu Konfirmasi</option><option value="DEAL">Deal</option></select><button id="refresh" class="secondary">Muat Ulang</button></div><p id="notice" role="status"></p><div class="grid" id="cards"></div></main>
+<main id="jadwal"><div class="toolbar"><h2>Jadwal Sparing</h2><input id="search" type="search" placeholder="Cari tim atau lokasi" aria-label="Cari tim atau lokasi"><select id="filter" aria-label="Filter status"><option value="">Semua status</option><option value="OPEN">Cari Lawan</option><option value="WAITING">Menunggu Konfirmasi</option><option value="DEAL">Deal / Penuh</option><option value="FULL">Penuh (multi-tim)</option></select><button id="refresh" class="secondary">Muat Ulang</button></div><p id="notice" role="status"></p><div class="grid" id="cards"></div></main>
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-grid">
@@ -85,20 +86,20 @@ header{background:linear-gradient(135deg,rgba(9,9,9,.84),rgba(48,34,14,.68));bac
       <section aria-labelledby="footer-help">
         <h2 id="footer-help">Butuh bantuan?</h2>
         <p>Kirim pertanyaan, masukan, atau laporan kendala LigaTemu.</p>
-        <a class="footer-contact" href="https://www.instagram.com/chickenhead_fc/" target="_blank" rel="noopener noreferrer">Hubungi lewat Instagram ↗</a>
+        <a class="footer-contact" href="https://www.instagram.com/bangabuy/" target="_blank" rel="noopener noreferrer">Hubungi lewat Instagram ↗</a>
       </section>
     </div>
-    <div class="footer-bottom">&copy;bangabuy</div>
+    <div class="footer-bottom">&copy; @bangabuy</div>
   </div>
 </footer>
 <dialog id="create"><div class="dialog-head"><h2 id="formTitle">Buat Kartu Sparing</h2><button class="secondary close" type="button" aria-label="Tutup">×</button></div>
-<form id="createForm"><label>Nama tim<input name="team" required maxlength="60"></label><label>Logo tim Anda <input type="file" name="logo1" accept="image/png,image/jpeg,image/webp"></label><label>Lokasi lapangan<input name="place" required maxlength="100"></label><label>Link Google Maps <input type="url" name="mapUrl" maxlength="1000" placeholder="Tempel link dari tombol Bagikan di Google Maps"><small class="hint">Opsional. Jika kosong, Maps akan mencari nama lokasi lapangan.</small></label><label>Format<select name="format"><option>Futsal</option><option>Mini Soccer</option><option>Sepak Bola</option></select></label><div class="two"><label>Tanggal<input type="date" name="date" required></label><label>Jam (WIB)<input type="time" name="time" required></label></div><label>Catatan<textarea name="note" maxlength="300" placeholder="Contoh: biaya lapangan dibagi dua"></textarea></label><p id="createError" class="error" role="alert" hidden></p><button id="formSubmit">Terbitkan Kartu</button></form></dialog>
+<form id="createForm"><label>Nama tim<input name="team" required maxlength="60"></label><label>Logo tim Anda <input type="file" name="logo1" accept="image/png,image/jpeg,image/webp"></label><label>Jenis pertandingan<select name="competition" id="competition"><option value="SPARING">Sparing — 2 tim</option><option value="TROFEO">Trofeo — 3 tim</option><option value="FOURFEO">Fourfeo — 4 tim</option><option value="TWELVE">Turnamen — 12 tim</option><option value="CUSTOM">Jumlah tim lainnya</option></select></label><label id="capacityWrap" hidden>Jumlah peserta termasuk tim Anda<input name="capacity" type="number" min="3" max="64" value="6"></label><label>Lokasi lapangan<input name="place" required maxlength="100"></label><label>Link Google Maps <input type="url" name="mapUrl" maxlength="1000" placeholder="Tempel link dari tombol Bagikan di Google Maps"><small class="hint">Opsional. Jika kosong, Maps akan mencari nama lokasi lapangan.</small></label><label>Format<select name="format"><option>Futsal</option><option>Mini Soccer</option><option>Sepak Bola</option></select></label><div class="two"><label>Tanggal<input type="date" name="date" required></label><label>Jam (WIB)<input type="time" name="time" required></label></div><label>Catatan<textarea name="note" maxlength="300" placeholder="Contoh: biaya lapangan dibagi dua"></textarea></label><p id="createError" class="error" role="alert" hidden></p><button id="formSubmit">Terbitkan Kartu</button></form></dialog>
 <dialog id="detail"><div class="dialog-head"><h2 id="detailTitle"></h2><button class="secondary close" type="button" aria-label="Tutup">×</button></div><p id="detailError" class="error" role="alert" hidden></p><div id="threads"></div></dialog>
 <dialog id="share"><div class="dialog-head"><h2>Bagikan Lokasi</h2><button class="secondary close" type="button" aria-label="Tutup">×</button></div><p>Salin tautan di bawah untuk dikirim ke tim lawan.</p><input class="shareText" id="shareText" aria-label="Tautan lokasi" readonly></dialog>
 <dialog id="installHelp"><div class="dialog-head"><h2>Pasang LigaTemu</h2><button class="secondary close" type="button" aria-label="Tutup">×</button></div><p id="installInstructions"></p></dialog>
 <script>
 const $ = id => document.getElementById(id);
-const labels = {OPEN:'Cari Lawan', WAITING:'Menunggu Konfirmasi', DEAL:'DEAL'};
+const labels = {OPEN:'Cari Lawan', WAITING:'Menunggu Konfirmasi', DEAL:'DEAL', FULL:'Penuh'};
 let token, cards = [], selected, editingId, detailVersion = 0, listVersion = 0;
 async function rpc(method, ...args) {
   if (!navigator.onLine) throw new Error('Sambungkan internet untuk memuat atau menyimpan data.');
@@ -200,15 +201,17 @@ function renderCards() {
   const now = Date.now();
   const visible = cards.filter(c => {
     const matchTime = Date.parse(c.date + 'T' + c.time + ':00+07:00');
-    const showSchedule = filter === 'DEAL' || !Number.isFinite(matchTime) || matchTime >= now;
-    return showSchedule && (!filter || c.status === filter) &&
+    const showSchedule = ['DEAL','FULL'].includes(filter) || !Number.isFinite(matchTime) || matchTime >= now;
+    return showSchedule && (!filter || c.status === filter || filter==='DEAL'&&c.status==='FULL') &&
       [c.team,c.place,c.format].some(v => v.toLowerCase().includes(query));
   });
   $('cards').replaceChildren(...visible.map(c => {
     const card = el('article', '', 'card');
     const open = button(c.accessible ? 'Buka Kartu' : 'Kartu Terkunci', () => showCard(c), 'primary');
     const matchup = el('div','','matchup');
-    matchup.append(teamTile(c.team,c.logo1),el('span','VS','versus'),teamTile(c.opponentTeam || 'Cari lawan',c.logo2));
+    if(c.capacity>2){
+      matchup.append(teamTile(c.team,c.logo1),el('span',c.count+'/'+c.capacity,'versus'),el('p',competitionLabels[c.competition]||'Turnamen'));
+    }else matchup.append(teamTile(c.team,c.logo1),el('span','VS','versus'),teamTile(c.opponentTeam || 'Cari lawan',c.logo2));
     const map = el('a','Buka Maps','mapLink');
     map.href = c.mapUrl; map.target = '_blank'; map.rel = 'noopener noreferrer';
     const actions = el('div','','actions');
@@ -289,7 +292,8 @@ function renderDetail(card, data) {
   const actions = el('div','','actions');
   area.replaceChildren(el('p',labels[data.status]),actions);
   actions.append(button('Muat Ulang Komentar',()=>showCard(card),'secondary'));
-  if (data.owner && data.status === 'DEAL') {
+  if(data.capacity>2)renderMultiTeam(card,data,area);
+  if (data.capacity===2 && data.owner && data.status === 'DEAL') {
     const form = el('form','','uploadOpponent');
     const label = el('label','Logo Tim 2 (Lawan)');
     const input = el('input');
@@ -322,7 +326,7 @@ function renderDetail(card, data) {
     section.append(el('h3',thread.team + (thread.proposed ? ' · Tim Terpilih' : '')));
     thread.messages.forEach(m => section.append(el('p',m.team + '\n' + m.text,'message')));
     if (data.status !== 'DEAL') reply(section,thread.id,false);
-    if (data.owner && data.status === 'OPEN') {
+    if (data.capacity===2 && data.owner && data.status === 'OPEN') {
       const actions = el('div','','actions');
       const propose = button('Pilih Tim Ini',()=>act('propose',{thread:thread.id},propose));
       actions.append(propose); section.append(actions);
@@ -339,13 +343,17 @@ function openForm(card) {
   $('formSubmit').textContent = card ? 'Simpan Perubahan' : 'Terbitkan Kartu';
   if (card) {
     for (const name of ['team','place','format','date','time','note']) form.elements.namedItem(name).value = card[name];
+    form.elements.namedItem('competition').value=card.competition||'SPARING';
+    form.elements.namedItem('capacity').value=card.capacity>2?card.capacity:6;
     form.elements.namedItem('mapUrl').value = card.customMapUrl;
   }
+  $('capacityWrap').hidden=$('competition').value!=='CUSTOM';
   errorAt('createError');
   $('create').showModal();
 }
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('detail').addEventListener('close',()=>{detailVersion++;});
+$('competition').onchange=()=>{$('capacityWrap').hidden=$('competition').value!=='CUSTOM';};
 $('new').onclick=()=>openForm();
 $('refresh').onclick=refresh;
 $('search').oninput=renderCards;
